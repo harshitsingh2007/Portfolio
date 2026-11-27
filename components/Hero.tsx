@@ -1,97 +1,69 @@
 import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowDownRight, Download, FileText, Mail } from 'lucide-react';
+import { ArrowRight, Download, Mail } from 'lucide-react';
 import { siteConfig } from '@/data/site';
 import { WARM_BLUR_DATA_URL } from '@/lib/blur';
-import { RotatingRole } from './RotatingRole';
-import { HeroCanvasWrapper } from './HeroCanvasWrapper';
-import { MagneticButton } from './MagneticButton';
-import { StaggeredHeadline } from './StaggeredHeadline';
 
 export function Hero() {
   return (
-    <section
-      aria-labelledby="hero-heading"
-      className="relative overflow-hidden pt-12 pb-16 sm:pt-18 sm:pb-24"
-    >
-      {/* Cyber-clinical aurora mesh */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        <div className="aurora-blob absolute -top-28 left-1/4 h-96 w-96 rounded-full bg-cyan-400/15 blur-3xl dark:bg-cyan-400/15" />
-        <div className="aurora-blob absolute top-10 right-1/6 h-80 w-80 rounded-full bg-violet-500/15 blur-3xl dark:bg-violet-500/20" />
-      </div>
-
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14">
+    <section aria-labelledby="hero-heading" className="pt-10 pb-14 sm:pt-16 sm:pb-20">
+      <div className="site-container">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.28fr_0.92fr] lg:gap-14">
+          {/* Left column: Open editorial typography over subtle graph grid */}
           <div className="min-w-0 space-y-6">
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 font-mono text-xs font-medium text-[var(--ink)] backdrop-blur-md">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--ink-muted)]">
+              <span className="inline-flex items-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1 text-[var(--ink)]">
                 <span
-                  className="h-2 w-2 rounded-full bg-[var(--status-live)] shadow-[0_0_8px_var(--status-live)]"
+                  className="h-2 w-2 rounded-[2px] bg-[var(--status-live)]"
                   aria-hidden="true"
                 />
                 <span>{siteConfig.availabilityText}</span>
-              </div>
-              <span className="font-mono text-xs text-[var(--ink-muted)]">
-                {'// 00 — INIT'}
               </span>
             </div>
 
-            <RotatingRole />
+            <h1
+              id="hero-heading"
+              tabIndex={-1}
+              className="max-w-[20ch] text-[clamp(2rem,1.35rem+2.8vw,3.25rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-[var(--ink)] lg:text-[3.6rem]"
+            >
+              {siteConfig.heroHeadline}
+            </h1>
 
-            <StaggeredHeadline text={siteConfig.heroHeadline} />
-
-            <p className="max-w-2xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
-              {siteConfig.summary}
+            <p className="max-w-[58ch] text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
+              {siteConfig.heroDescription}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <MagneticButton
+              <a
                 href="#work"
-                className="neon-glow inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)]"
+                className="box-btn inline-flex min-h-11 items-center gap-2 bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-[var(--accent-ink)]"
               >
                 <span>See my work</span>
-                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-              </MagneticButton>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
 
-              <MagneticButton
+              <a
                 href="#contact"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-6 py-2.5 text-sm font-semibold text-[var(--ink)] backdrop-blur-md transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="box-btn inline-flex min-h-11 items-center gap-2 bg-[var(--surface)] px-5 py-2.5 text-sm font-bold text-[var(--ink)] hover:border-[var(--accent)]"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>Get in touch</span>
-              </MagneticButton>
+              </a>
 
-              <div className="flex items-center gap-3 sm:ml-2">
-                <a
-                  href={siteConfig.resumePdfPath}
-                  download="Harshit-Singh-Resume.pdf"
-                  className="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-medium text-[var(--ink-muted)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-                >
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  <span>Resume PDF</span>
-                </a>
-                <span className="text-[var(--border)]" aria-hidden="true">
-                  /
-                </span>
-                <Link
-                  href="/resume"
-                  className="inline-flex min-h-11 items-center gap-1.5 px-1 text-sm font-medium text-[var(--ink-muted)] underline decoration-[var(--border)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-                >
-                  <FileText className="h-4 w-4" aria-hidden="true" />
-                  <span>View CV</span>
-                </Link>
-              </div>
+              <a
+                href={siteConfig.resumePdfPath}
+                download="Harshit-Singh-Resume.pdf"
+                className="box-btn inline-flex min-h-11 items-center gap-1.5 bg-[var(--surface)] px-4 py-2.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)]"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Resume PDF</span>
+              </a>
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-sm lg:ml-auto">
-            <HeroCanvasWrapper />
-
-            <figure className="cyber-card hud-corners relative z-10 overflow-hidden rounded-3xl border border-[var(--border)] p-3">
-              <div className="relative aspect-[440/520] w-full overflow-hidden rounded-2xl bg-[var(--surface-muted)]">
+          {/* Right column: Clean framed real portrait with signature offset shadow */}
+          <div className="mx-auto w-full max-w-[390px] lg:ml-auto">
+            <figure className="relative">
+              <div className="relative aspect-square w-full overflow-hidden rounded-lg border-2 border-[var(--edge)] bg-[var(--surface-muted)] shadow-[7px_7px_0_var(--accent)]">
                 <Image
                   src={siteConfig.avatar.src}
                   alt={siteConfig.avatar.alt}
@@ -101,15 +73,13 @@ export function Hero() {
                   fetchPriority="high"
                   placeholder="blur"
                   blurDataURL={WARM_BLUR_DATA_URL}
-                  sizes="(max-width: 640px) 92vw, 380px"
-                  className="h-full w-full object-cover"
+                  sizes="(max-width: 1024px) 90vw, 390px"
+                  className="h-full w-full object-cover object-top"
                 />
               </div>
-              <figcaption className="mt-3 flex items-center justify-between px-1 font-mono text-xs text-[var(--ink-muted)]">
-                <span>{siteConfig.name}</span>
-                <span className="text-[var(--accent)]">
-                  @{siteConfig.socials.githubUsername}
-                </span>
+
+              <figcaption className="mt-4 font-mono text-xs text-[var(--ink-muted)]">
+                {siteConfig.name}
               </figcaption>
             </figure>
           </div>

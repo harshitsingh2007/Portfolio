@@ -19,10 +19,11 @@ export function renderOgCard({ eyebrow, title, subtitle, footerTag }: OgOptions)
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        backgroundColor: '#05070d',
-        color: '#f1f5f9',
-        padding: '64px',
+        backgroundColor: '#0b0c0f',
+        color: '#f3f4f6',
+        padding: '56px 64px',
         fontFamily: 'sans-serif',
+        border: '1px solid #262932',
       }}
     >
       <div
@@ -30,30 +31,30 @@ export function renderOgCard({ eyebrow, title, subtitle, footerTag }: OgOptions)
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
+          borderBottom: '1px solid #262932',
+          paddingBottom: '20px',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <div
             style={{
-              width: '16px',
-              height: '16px',
-              borderRadius: '999px',
+              width: '12px',
+              height: '12px',
               backgroundColor: '#22d3ee',
             }}
           />
-          <span style={{ fontSize: '26px', fontWeight: 700 }}>
+          <span style={{ fontSize: '26px', fontWeight: 700, letterSpacing: '-0.02em' }}>
             {siteConfig.brandName}
           </span>
         </div>
         <span
           style={{
-            fontSize: '20px',
+            fontSize: '18px',
             color: '#22d3ee',
             fontWeight: 600,
-            border: '2px solid rgba(34,211,238,0.4)',
-            backgroundColor: '#0b1020',
-            padding: '8px 18px',
-            borderRadius: '999px',
+            border: '1px solid #262932',
+            backgroundColor: '#111318',
+            padding: '8px 16px',
           }}
         >
           {eyebrow}
@@ -63,21 +64,21 @@ export function renderOgCard({ eyebrow, title, subtitle, footerTag }: OgOptions)
       <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
         <div
           style={{
-            fontSize: title.length > 48 ? '46px' : '56px',
-            fontWeight: 800,
+            fontSize: title.length > 48 ? '44px' : '54px',
+            fontWeight: 700,
             lineHeight: 1.12,
-            letterSpacing: '-0.02em',
-            color: '#f1f5f9',
+            letterSpacing: '-0.025em',
+            color: '#f3f4f6',
           }}
         >
           {title}
         </div>
         <div
           style={{
-            fontSize: '26px',
-            lineHeight: 1.4,
-            color: '#94a3b8',
-            maxWidth: '960px',
+            fontSize: '24px',
+            lineHeight: 1.45,
+            color: '#9ca3af',
+            maxWidth: '980px',
           }}
         >
           {subtitle}
@@ -89,14 +90,14 @@ export function renderOgCard({ eyebrow, title, subtitle, footerTag }: OgOptions)
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          borderTop: '2px solid rgba(148,163,184,0.2)',
-          paddingTop: '24px',
-          fontSize: '22px',
-          color: '#94a3b8',
+          borderTop: '1px solid #262932',
+          paddingTop: '20px',
+          fontSize: '20px',
+          color: '#9ca3af',
         }}
       >
         <span>{siteConfig.tagline}</span>
-        <span style={{ color: '#8b5cf6', fontWeight: 600 }}>
+        <span style={{ color: '#22d3ee', fontWeight: 600 }}>
           {footerTag || `@${siteConfig.socials.githubUsername}`}
         </span>
       </div>

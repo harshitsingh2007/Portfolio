@@ -2,17 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import {
-  ArrowUpRight,
-  Check,
-  Copy,
-  FileText,
-  FolderGit2,
-  Hash,
-  Search,
-  Sparkles,
-  X,
-} from 'lucide-react';
+import { ArrowUpRight, Check, Copy, FolderGit2, Hash, Search, X } from 'lucide-react';
 import { siteConfig } from '@/data/site';
 import { projects } from '@/data/projects';
 
@@ -43,29 +33,13 @@ export function CommandPalette() {
         kind: 'route' as const,
         target: `/${nav.href}`,
       })),
-      {
-        id: 'nav-resume',
-        label: 'View Print-Friendly Resume',
-        group: 'Navigation',
-        keywords: 'cv pdf resume education experience',
-        kind: 'route',
-        target: '/resume',
-      },
-      {
-        id: 'nav-blog',
-        label: 'Browse All Build Log Posts',
-        group: 'Navigation',
-        keywords: 'blog mdx articles writing bugs',
-        kind: 'route',
-        target: '/blog',
-      },
       ...projects.map((p) => ({
         id: `proj-${p.slug}`,
-        label: `Case Study: ${p.title}`,
+        label: p.liveUrl ? `${p.title} (Live)` : p.title,
         group: 'Projects' as const,
         keywords: `${p.title} ${p.subtitle} ${p.techStack.join(' ')}`,
-        kind: 'route' as const,
-        target: `/work/${p.slug}`,
+        kind: 'external' as const,
+        target: p.liveUrl ?? p.githubUrl,
       })),
       {
         id: 'action-copy-email',
@@ -141,7 +115,6 @@ export function CommandPalette() {
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('open-command-palette', onCustomOpen);
 
-    // Safari fallback for light-dismiss when <dialog closedby="any"> is unsupported
     const dialog = dialogRef.current;
     let cleanupBackdrop = () => {};
     if (dialog && !('closedBy' in HTMLDialogElement.prototype)) {
@@ -231,12 +204,6 @@ export function CommandPalette() {
     if (action.kind === 'external') {
       return <ArrowUpRight className="h-4 w-4" aria-hidden="true" />;
     }
-    if (action.target === '/resume') {
-      return <FileText className="h-4 w-4" aria-hidden="true" />;
-    }
-    if (action.target === '/blog') {
-      return <Sparkles className="h-4 w-4" aria-hidden="true" />;
-    }
     return <Hash className="h-4 w-4" aria-hidden="true" />;
   };
 
@@ -245,7 +212,7 @@ export function CommandPalette() {
       ref={dialogRef}
       aria-labelledby="command-palette-title"
       {...({ closedby: 'any' } as Record<string, string>)}
-      className="m-auto w-[min(36rem,calc(100vw-2rem))] rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-0 text-[var(--ink)] shadow-2xl"
+      className="m-auto w-[min(38rem,calc(100vw-2rem))] rounded-[4px] border border-[var(--border-strong)] bg-[var(--surface)] p-0 text-[var(--ink)] shadow-2xl"
     >
       <div className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3">
         <Search className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
@@ -254,7 +221,7 @@ export function CommandPalette() {
           id="command-palette-title"
           className="visually-hidden"
         >
-          Quick navigation and actions
+          {siteConfig.brandName} quick navigation
         </label>
         <input
           ref={inputRef}
@@ -267,14 +234,14 @@ export function CommandPalette() {
             setSelectedIndex(0);
           }}
           onKeyDown={handleInputKeyDown}
-          placeholder="Search sections, case studies, or copy email..."
+          placeholder={`Search ${siteConfig.brandName} — sections, projects, links...`}
           className="w-full bg-transparent text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none"
         />
         <button
           type="button"
           onClick={closeModal}
           aria-label="Close command palette"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--ink-muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--ink)]"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-transparent text-[var(--ink-muted)] hover:border-[var(--border)] hover:bg-[var(--surface-muted)] hover:text-[var(--ink)]"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -295,10 +262,10 @@ export function CommandPalette() {
                     type="button"
                     onMouseEnter={() => setSelectedIndex(index)}
                     onClick={() => void executeAction(action)}
-                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
+                    className={`flex w-full items-center justify-between rounded-[4px] border px-3 py-2 text-left text-sm transition-colors ${
                       active
-                        ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                        : 'text-[var(--ink)] hover:bg-[var(--surface-muted)]'
+                        ? 'border-[var(--accent)]/40 bg-[var(--accent-soft)] text-[var(--accent)]'
+                        : 'border-transparent text-[var(--ink)] hover:bg-[var(--surface-muted)]'
                     }`}
                   >
                     <span className="flex items-center gap-3 font-medium">
@@ -320,8 +287,8 @@ export function CommandPalette() {
         )}
       </div>
 
-      <div className="flex items-center justify-between border-t border-[var(--border)] bg-[var(--bg)] px-4 py-2 text-[11px] text-[var(--ink-muted)]">
-        <span>Use ↑ ↓ to navigate · Enter to select</span>
+      <div className="flex items-center justify-between border-t border-[var(--border)] bg-[var(--bg)] px-4 py-2 font-mono text-[11px] text-[var(--ink-muted)]">
+        <span>{siteConfig.brandName} · ↑ ↓ Enter to navigate</span>
         <span>Esc to close</span>
       </div>
     </dialog>

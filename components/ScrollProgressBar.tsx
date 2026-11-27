@@ -15,7 +15,6 @@ export function ScrollProgressBar() {
       return;
     }
 
-    // Native CSS animation-timeline: scroll() handles modern browsers on the compositor
     if (typeof CSS !== 'undefined' && CSS.supports('animation-timeline', 'scroll()')) {
       return;
     }
@@ -44,11 +43,11 @@ export function ScrollProgressBar() {
   return (
     <div
       aria-hidden="true"
-      className="no-print pointer-events-none fixed top-0 right-0 left-0 z-50 h-[3px] bg-transparent"
+      className="no-print pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px] bg-transparent"
     >
       <div
         ref={barRef}
-        className="scroll-progress-native h-full w-full origin-left bg-gradient-to-r from-[var(--accent)] via-[var(--accent-2)] to-[var(--highlight)]"
+        className="scroll-progress-native h-full w-full origin-left bg-[var(--accent)]"
         style={{ transform: 'scaleX(0)' }}
       />
     </div>

@@ -10,9 +10,7 @@ export interface SkillGroupData {
 export interface TimelineEntry {
   date: string;
   title: string;
-  kind: 'Project' | 'Milestone' | 'Internship' | 'Education';
-  status?: 'In progress' | 'Shipped' | 'Achievement' | 'Flagship';
-  detail: string;
+  status?: 'In progress' | 'Shipped' | 'Achievement' | 'Live';
   href?: string;
 }
 
@@ -32,18 +30,11 @@ export interface EducationEntry {
   score: string;
 }
 
-export interface AchievementBadge {
-  title: string;
-  issuer: string;
-  metric: string;
-  category: 'Hackathon' | 'Coding' | 'Competition' | 'GitHub';
-  detail: string;
-}
-
 export const skillGroups: SkillGroupData[] = [
   {
-    category: 'Languages',
-    description: 'Daily drivers for problem solving and web development.',
+    category: 'Programming Languages',
+    description:
+      'Core languages for algorithmic problem solving, APIs, and ML scripting.',
     items: [
       { name: 'C++', level: 'Core' },
       { name: 'JavaScript', level: 'Core' },
@@ -55,7 +46,8 @@ export const skillGroups: SkillGroupData[] = [
   },
   {
     category: 'Frontend',
-    description: 'Accessible, fast interfaces with App Router and utility styling.',
+    description:
+      'Accessible interfaces with App Router, component architecture, and utility CSS.',
     items: [
       { name: 'React', level: 'Core' },
       { name: 'Next.js', level: 'Intermediate' },
@@ -67,7 +59,7 @@ export const skillGroups: SkillGroupData[] = [
   },
   {
     category: 'Backend',
-    description: 'REST APIs, authentication flows, and real-time servers.',
+    description: 'REST APIs, JWT auth flows, tenant middleware, and real-time servers.',
     items: [
       { name: 'Node.js', level: 'Core' },
       { name: 'Express.js', level: 'Core' },
@@ -78,20 +70,32 @@ export const skillGroups: SkillGroupData[] = [
     ],
   },
   {
-    category: 'Databases & ML',
-    description: 'Relational & document persistence, ORMs, media, and ML inference.',
+    category: 'Databases',
+    description:
+      'Relational and document storage, type-safe ORMs, and media persistence.',
     items: [
       { name: 'PostgreSQL', level: 'Intermediate' },
       { name: 'Prisma', level: 'Intermediate' },
       { name: 'MongoDB', level: 'Intermediate' },
-      { name: 'Scikit-Learn', level: 'Intermediate' },
-      { name: 'Cloudinary', level: 'Intermediate' },
       { name: 'Mongoose', level: 'Foundational' },
+      { name: 'Cloudinary', level: 'Intermediate' },
     ],
   },
   {
-    category: 'Tools',
-    description: 'Version control, API inspection, and shipping workflow.',
+    category: 'AI / Machine Learning',
+    description:
+      'Applied wait-time forecasting, product recommendations, and tutor workflows.',
+    items: [
+      { name: 'Scikit-Learn', level: 'Intermediate' },
+      { name: 'Random Forest / Extra Trees', level: 'Intermediate' },
+      { name: 'HistGradientBoosting', level: 'Foundational' },
+      { name: 'AI Tutor & Recommendation Flows', level: 'Intermediate' },
+      { name: 'Heuristic Fallback Design', level: 'Intermediate' },
+    ],
+  },
+  {
+    category: 'Developer Tools',
+    description: 'Version control, API inspection, analytics, and daily workflow.',
     items: [
       { name: 'Git', level: 'Intermediate' },
       { name: 'GitHub', level: 'Core' },
@@ -101,102 +105,52 @@ export const skillGroups: SkillGroupData[] = [
       { name: 'MS Excel', level: 'Foundational' },
     ],
   },
-  {
-    category: 'Concepts',
-    description: 'Computer science fundamentals driving reliable engineering.',
-    items: [
-      { name: 'DSA', level: 'Intermediate' },
-      { name: 'OOPs', level: 'Core' },
-      { name: 'System Design', level: 'Intermediate' },
-      { name: 'Backend Architecture', level: 'Intermediate' },
-      { name: 'Multi-Tenancy', level: 'Intermediate' },
-      { name: 'Operating Systems', level: 'Foundational' },
-    ],
-  },
 ];
 
-export const marqueeTechRows = {
-  row1: [
-    'C++',
-    'TypeScript',
-    'React 18',
-    'Next.js',
-    'Node.js',
-    'Express.js',
-    'Socket.IO',
-    'PostgreSQL',
-    'Prisma',
-  ],
-  row2: [
-    'MongoDB',
-    'Python',
-    'FastAPI',
-    'Scikit-Learn',
-    'Tailwind CSS',
-    'JWT Auth',
-    'Cloudinary',
-    'Git & GitHub',
-    'Postman',
-  ],
-} as const;
+export const csFoundations: string[] = [
+  'Data Structures & Algorithms',
+  'Object-Oriented Programming',
+  'System Design',
+  'Backend Architecture',
+  'Multi-Tenant Isolation',
+  'Operating Systems',
+];
 
-// "Started" chronological timeline inspired by bugblazer.dev
 export const startedTimeline: TimelineEntry[] = [
   {
     date: '2024',
     title: 'Started BCA at Geeta University',
-    kind: 'Education',
-    detail:
-      'Began Bachelor of Computer Applications (CGPA: 8.05) and focused on C, C++, and core web fundamentals.',
   },
   {
     date: 'Jun 2025',
     title: 'Geeta Technical Hub — Intern',
-    kind: 'Internship',
-    detail:
-      '8-week intensive full-stack internship building 3+ full-stack apps and 10+ REST APIs with React, Node.js, and MongoDB.',
   },
   {
     date: 'Jul 2025',
     title: 'CODE-CRAFTS',
-    kind: 'Project',
     status: 'Shipped',
-    detail:
-      'Built a full-stack MERN marketplace supporting 50+ products, JWT auth, Cloudinary media, and AI recommendations.',
-    href: '/work/code-crafts',
+    href: 'https://code-crafts-frontend.vercel.app',
   },
   {
     date: 'Nov 2025',
     title: 'Top 15 — National Hackathon (GNDEC)',
-    kind: 'Milestone',
     status: 'Achievement',
-    detail:
-      'Placed Top 15 at the national-level hackathon hosted at GNDEC, Ludhiana, Punjab.',
   },
   {
     date: 'Apr 2026',
     title: 'NEXTNOVA & Internal Hackathon Top 15',
-    kind: 'Project',
     status: 'Shipped',
-    detail:
-      'Engineered an AI learning platform with Next.js & Socket.IO quiz battles and placed Top 15 in Geeta University Internal Hackathon.',
-    href: '/work/nextnova',
+    href: 'https://next-nova-main.vercel.app',
   },
   {
     date: 'Jun 2026',
     title: 'Software Services and Solutions — Intern',
-    kind: 'Internship',
-    detail:
-      'Shipped 3+ Next.js apps with SSR/SSG/App Router, reducing page load time by 35% and resolving 50+ issues.',
   },
   {
     date: 'Nov 2026',
-    title: 'AI Queue System — Enterprise Clinical Platform',
-    kind: 'Project',
-    status: 'Flagship',
-    detail:
-      'Engineered a multi-tenant hospital queue & telemetry platform across React, Node/Socket.IO, PostgreSQL/Prisma, and FastAPI Scikit-Learn ML.',
-    href: '/work/ai-queue-system',
+    title: 'Hospital Management System with AI (swasthflow.me)',
+    status: 'Live',
+    href: 'https://swasthflow.me/',
   },
 ];
 
@@ -241,56 +195,6 @@ export const education: EducationEntry[] = [
     location: 'Narela, Delhi',
     period: '2023 – 2024',
     score: '78.8%',
-  },
-];
-
-export const achievements: AchievementBadge[] = [
-  {
-    title: 'Top 15 — National Hackathon',
-    issuer: 'GNDEC, Ludhiana, Punjab',
-    metric: 'Top 15',
-    category: 'Hackathon',
-    detail: 'Ranked among the Top 15 teams in a national-level engineering hackathon.',
-  },
-  {
-    title: 'Top 15 — Internal Hackathon',
-    issuer: 'Geeta University',
-    metric: 'Top 15',
-    category: 'Hackathon',
-    detail:
-      'Placed Top 15 building rapid web prototypes under hackathon sprint pressure.',
-  },
-  {
-    title: '4★ HackerRank (C++)',
-    issuer: 'HackerRank',
-    metric: '4 Stars',
-    category: 'Coding',
-    detail:
-      'Earned a 4-star C++ badge solving algorithmic and language fundamentals challenges.',
-  },
-  {
-    title: '165+ LeetCode Problems Solved',
-    issuer: 'LeetCode (harshit_singh2007)',
-    metric: '165 Solved',
-    category: 'Coding',
-    detail:
-      '149+ on resume, verified live at 165 problems solved (Easy, Medium, Hard) primarily in C++.',
-  },
-  {
-    title: 'GitHub Achievements',
-    issuer: 'GitHub',
-    metric: 'Pull Shark · Quickdraw',
-    category: 'GitHub',
-    detail:
-      'Recognized with Pull Shark and Quickdraw badges for open-source PRs and quick issue/PR triage.',
-  },
-  {
-    title: 'Unstop Quiz Competitions',
-    issuer: 'Unstop',
-    metric: 'Top 4 & 30th Rank',
-    category: 'Competition',
-    detail:
-      'Secured Top 4 in Unstop Quiz competition and 30th rank in National Science Day Quiz.',
   },
 ];
 

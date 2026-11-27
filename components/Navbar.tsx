@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Command, Menu, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { siteConfig } from '@/data/site';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -18,7 +18,6 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const drawerRef = useRef<HTMLDialogElement>(null);
 
-  // Scrollspy via IntersectionObserver fallback for Firefox/Safari + aria-current sync
   useEffect(() => {
     if (!isHome) return;
 
@@ -38,14 +37,13 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
           setActiveSection(visible[0].target.id);
         }
       },
-      { rootMargin: '-35% 0px -50% 0px', threshold: [0, 0.25, 0.5] },
+      { rootMargin: '-32% 0px -52% 0px', threshold: [0, 0.2, 0.45] },
     );
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [isHome]);
 
-  // Light-dismiss fallback for browsers without <dialog closedby="any">
   useEffect(() => {
     const dialog = drawerRef.current;
     if (!dialog) return;
@@ -106,77 +104,78 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
   const resolveHref = (href: string) => (isHome ? href : `/${href}`);
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-[var(--border)] bg-[color-mix(in_oklab,var(--bg)_88%,transparent)] backdrop-blur-md">
+    <header className="no-print sticky top-0 z-40 border-b-2 border-[var(--section-divider)] bg-[color-mix(in_oklab,var(--bg)_94%,transparent)] backdrop-blur-sm">
       <a
         href="#main-content"
-        className="visually-hidden focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--accent-ink)]"
+        className="visually-hidden focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:border-2 focus:border-[var(--edge)] focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--accent-ink)]"
       >
         Skip to content
       </a>
 
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+      <div className="site-container flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="font-display inline-flex items-center gap-2 text-lg font-bold tracking-tight text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
+          className="inline-flex shrink-0 items-center gap-2.5 text-base font-bold tracking-tight whitespace-nowrap text-[var(--ink)] transition-colors hover:text-[var(--accent)]"
         >
           <span
-            className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--accent)] shadow-[0_0_12px_var(--glow-accent)]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border-2 border-[var(--edge)] bg-[var(--surface)] font-mono text-xs font-bold text-[var(--accent)] shadow-[2px_2px_0_var(--shadow)]"
             aria-hidden="true"
-          />
+          >
+            HS
+          </span>
           <span>{siteConfig.brandName}</span>
         </Link>
 
-        {/* Desktop navigation */}
-        <nav
-          aria-label="Primary"
-          data-scrollspy
-          className="hidden items-center gap-6 md:flex"
-        >
-          {siteConfig.navLinks.map((item) => {
-            const isActive = isHome && activeSection === item.sectionId;
-            return (
-              <Link
-                key={item.sectionId}
-                href={resolveHref(item.href)}
-                aria-current={isActive ? 'true' : undefined}
-                className={`relative py-1 text-sm font-medium transition-colors after:absolute after:right-0 after:bottom-0 after:left-0 after:h-0.5 after:origin-left after:bg-[var(--accent)] after:shadow-[0_0_10px_var(--glow-accent)] after:transition-transform ${
-                  isActive
-                    ? 'target-current text-[var(--accent)] drop-shadow-[0_0_8px_var(--glow-accent)] after:scale-x-100'
-                    : 'text-[var(--ink-muted)] after:scale-x-0 hover:text-[var(--ink)]'
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={triggerCommandPalette}
-            aria-label="Open command palette"
-            className="hidden min-h-10 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--ink-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)] sm:inline-flex"
+        <div className="flex items-center gap-3 md:gap-6">
+          {/* Desktop navigation aligned cleanly beside actions */}
+          <nav
+            aria-label="Primary"
+            data-scrollspy
+            className="hidden items-center gap-1 md:flex"
           >
-            <Command className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Quick jump</span>
-            <kbd className="rounded bg-[var(--surface-muted)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--ink)]">
-              ⌘K
-            </kbd>
-          </button>
+            {siteConfig.navLinks.map((item) => {
+              const isActive = isHome && activeSection === item.sectionId;
+              return (
+                <Link
+                  key={item.sectionId}
+                  href={resolveHref(item.href)}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`relative px-2.5 py-1.5 text-sm font-semibold transition-colors after:absolute after:right-2.5 after:bottom-0 after:left-2.5 after:h-[2px] after:origin-left after:bg-[var(--accent)] after:transition-transform ${
+                    isActive
+                      ? 'target-current text-[var(--accent)] after:scale-x-100'
+                      : 'text-[var(--ink-muted)] after:scale-x-0 hover:text-[var(--ink)]'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
-          <ThemeToggle />
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={triggerCommandPalette}
+              aria-label="Open command palette"
+              className="box-btn hidden min-h-9 shrink-0 items-center gap-1.5 bg-[var(--surface)] px-2.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] sm:inline-flex"
+            >
+              <Search className="h-3.5 w-3.5" aria-hidden="true" />
+              <kbd className="font-mono text-[11px]">⌘K</kbd>
+            </button>
 
-          <button
-            type="button"
-            onClick={openDrawer}
-            aria-label="Open navigation menu"
-            aria-expanded={drawerOpen}
-            aria-controls="mobile-nav-drawer"
-            className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:border-[var(--accent)] md:hidden"
-          >
-            <Menu className="h-5 w-5" aria-hidden="true" />
-          </button>
+            <ThemeToggle />
+
+            <button
+              type="button"
+              onClick={openDrawer}
+              aria-label="Open navigation menu"
+              aria-expanded={drawerOpen}
+              aria-controls="mobile-nav-drawer"
+              className="box-btn inline-flex min-h-9 min-w-9 items-center justify-center bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)] md:hidden"
+            >
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -186,22 +185,24 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
         id="mobile-nav-drawer"
         aria-label="Mobile navigation"
         {...({ closedby: 'any' } as Record<string, string>)}
-        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[min(20rem,84vw)] border-l border-[var(--border)] bg-[var(--bg)] p-6 text-[var(--ink)] shadow-2xl"
+        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[min(20rem,86vw)] border-l-2 border-[var(--edge)] bg-[var(--bg)] p-6 text-[var(--ink)] shadow-2xl"
       >
-        <div className="flex items-center justify-between border-b border-[var(--border)] pb-4">
-          <span className="font-display text-base font-bold">{siteConfig.brandName}</span>
+        <div className="flex items-center justify-between border-b-2 border-[var(--border)] pb-4">
+          <span className="text-base font-bold tracking-tight">
+            {siteConfig.brandName}
+          </span>
           <button
             type="button"
             onClick={closeDrawer}
             autoFocus
             aria-label="Close navigation menu"
-            className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)]"
+            className="box-btn inline-flex min-h-9 min-w-9 items-center justify-center bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        <nav aria-label="Mobile" className="mt-6 flex flex-col gap-2">
+        <nav aria-label="Mobile" className="mt-6 flex flex-col gap-1.5">
           {siteConfig.navLinks.map((item) => {
             const isActive = isHome && activeSection === item.sectionId;
             return (
@@ -210,33 +211,37 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
                 href={resolveHref(item.href)}
                 onClick={closeDrawer}
                 aria-current={isActive ? 'true' : undefined}
-                className={`rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                className={`rounded-md border-2 px-3.5 py-2.5 text-sm font-semibold transition-colors ${
                   isActive
-                    ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                    : 'text-[var(--ink)] hover:bg-[var(--surface-muted)]'
+                    ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+                    : 'border-transparent text-[var(--ink)] hover:border-[var(--edge)] hover:bg-[var(--surface)]'
                 }`}
               >
                 {item.label}
               </Link>
             );
           })}
-          <Link
-            href="/resume"
+          <a
+            href={siteConfig.resumePdfPath}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={closeDrawer}
-            className="rounded-xl px-4 py-3 text-base font-medium text-[var(--ink)] hover:bg-[var(--surface-muted)]"
+            className="rounded-md border-2 border-transparent px-3.5 py-2.5 text-sm font-semibold text-[var(--ink)] hover:border-[var(--edge)] hover:bg-[var(--surface)]"
           >
             Resume
-          </Link>
+          </a>
           <button
             type="button"
             onClick={() => {
               closeDrawer();
               triggerCommandPalette();
             }}
-            className="mt-4 flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm font-medium text-[var(--ink)]"
+            className="box-btn mt-4 flex items-center justify-between bg-[var(--surface)] px-3.5 py-2.5 text-xs font-semibold text-[var(--ink)]"
           >
             <span>Command Palette</span>
-            <kbd className="font-mono text-xs text-[var(--ink-muted)]">Ctrl/⌘ + K</kbd>
+            <kbd className="font-mono text-[11px] text-[var(--ink-muted)]">
+              Ctrl/⌘ + K
+            </kbd>
           </button>
         </nav>
       </dialog>

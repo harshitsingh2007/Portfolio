@@ -6,8 +6,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react';
 import { contactSchema, type ContactFormValues } from '@/lib/validation';
 import { ContactCard } from './ContactCard';
-import { Reveal } from './Reveal';
-import { ScrambleText } from './ScrambleText';
 
 interface ToastState {
   type: 'success' | 'error';
@@ -80,7 +78,7 @@ export function ContactSection() {
     } catch {
       setToast({
         type: 'error',
-        message: 'Network error while sending. You can also use Copy email on the left.',
+        message: 'Network error while sending. You can also copy my email directly.',
       });
     }
   };
@@ -90,35 +88,36 @@ export function ContactSection() {
       id="contact"
       tabIndex={-1}
       aria-labelledby="contact-heading"
-      className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24"
+      className="section-band-alt py-14 sm:py-20"
     >
-      <Reveal>
-        <div className="mb-10">
-          <p className="font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
-            <ScrambleText text="// 07 — CONTACT" />
-          </p>
+      <div className="site-container space-y-8">
+        <header className="space-y-2">
           <h2
             id="contact-heading"
-            className="font-display mt-2 text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl"
+            className="text-3xl font-extrabold tracking-[-0.025em] text-[var(--ink)] sm:text-4xl"
           >
-            Let&apos;s build something useful
+            Contact
           </h2>
-        </div>
+          <p className="max-w-[56ch] text-base text-[var(--ink-muted)]">
+            Open to software engineering internships, backend or full-stack roles, and
+            technical projects.
+          </p>
+        </header>
 
-        <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="grid gap-6 lg:grid-cols-12">
           <ContactCard />
 
           <form
             onSubmit={handleSubmit(onSubmit)}
             noValidate
             aria-labelledby="contact-form-title"
-            className="cyber-card hud-corners relative min-w-0 rounded-3xl border border-[var(--border)] p-6 sm:p-8"
+            className="box-card min-w-0 p-6 sm:p-8 lg:col-span-7"
           >
             <h3
               id="contact-form-title"
-              className="font-display text-xl font-bold text-[var(--ink)]"
+              className="text-xl font-extrabold text-[var(--ink)]"
             >
-              Send a direct message
+              Send a message
             </h3>
 
             {/* Honeypot spam trap — invisible to real users & screen readers */}
@@ -134,90 +133,94 @@ export function ContactSection() {
             </div>
 
             <div className="mt-5 space-y-5">
-              <div>
-                <label
-                  htmlFor="contact-name"
-                  className="mb-1.5 block text-sm font-medium text-[var(--ink)]"
-                >
-                  Your name{' '}
-                  <span aria-hidden="true" className="text-[var(--accent)]">
-                    *
-                  </span>
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  required
-                  autoComplete="name"
-                  enterKeyHint="next"
-                  aria-invalid={errors.name ? 'true' : 'false'}
-                  aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                  {...register('name')}
-                  className="min-h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-base text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
-                  placeholder="Aarav Sharma"
-                />
-                {errors.name && (
-                  <p
-                    id="contact-name-error"
-                    className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-700 dark:text-red-400"
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="mb-1.5 block text-sm font-semibold text-[var(--ink)]"
                   >
-                    <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>{errors.name.message}</span>
-                  </p>
-                )}
-              </div>
+                    Your name{' '}
+                    <span aria-hidden="true" className="text-[var(--accent)]">
+                      *
+                    </span>
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    enterKeyHint="next"
+                    aria-invalid={errors.name ? 'true' : 'false'}
+                    aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                    {...register('name')}
+                    className="min-h-12 w-full rounded-md border-2 border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-base text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
+                    placeholder="Aarav Sharma"
+                  />
+                  {errors.name && (
+                    <p
+                      id="contact-name-error"
+                      className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-700 dark:text-red-400"
+                    >
+                      <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>{errors.name.message}</span>
+                    </p>
+                  )}
+                </div>
 
-              <div>
-                <label
-                  htmlFor="contact-email"
-                  className="mb-1 block text-sm font-medium text-[var(--ink)]"
-                >
-                  Email address{' '}
-                  <span aria-hidden="true" className="text-[var(--accent)]">
-                    *
-                  </span>
-                </label>
-                <span
-                  id="contact-email-hint"
-                  className="mb-1.5 block text-xs text-[var(--ink-muted)]"
-                >
-                  Format: you@example.com
-                </span>
-                <input
-                  id="contact-email"
-                  type="email"
-                  required
-                  inputMode="email"
-                  autoComplete="email"
-                  autoCorrect="off"
-                  autoCapitalize="none"
-                  spellCheck={false}
-                  enterKeyHint="next"
-                  aria-invalid={errors.email ? 'true' : 'false'}
-                  aria-describedby={
-                    errors.email
-                      ? 'contact-email-hint contact-email-error'
-                      : 'contact-email-hint'
-                  }
-                  {...register('email')}
-                  className="min-h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-base text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
-                  placeholder="you@example.com"
-                />
-                {errors.email && (
-                  <p
-                    id="contact-email-error"
-                    className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-700 dark:text-red-400"
-                  >
-                    <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>{errors.email.message}</span>
-                  </p>
-                )}
+                <div>
+                  <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-2">
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-sm font-semibold text-[var(--ink)]"
+                    >
+                      Email address{' '}
+                      <span aria-hidden="true" className="text-[var(--accent)]">
+                        *
+                      </span>
+                    </label>
+                    <span
+                      id="contact-email-hint"
+                      className="text-[11px] text-[var(--ink-muted)]"
+                    >
+                      Format: you@example.com
+                    </span>
+                  </div>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    required
+                    inputMode="email"
+                    autoComplete="email"
+                    autoCorrect="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    enterKeyHint="next"
+                    aria-invalid={errors.email ? 'true' : 'false'}
+                    aria-describedby={
+                      errors.email
+                        ? 'contact-email-hint contact-email-error'
+                        : 'contact-email-hint'
+                    }
+                    {...register('email')}
+                    className="min-h-12 w-full rounded-md border-2 border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-base text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
+                    placeholder="you@example.com"
+                  />
+                  {errors.email && (
+                    <p
+                      id="contact-email-error"
+                      className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-700 dark:text-red-400"
+                    >
+                      <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>{errors.email.message}</span>
+                    </p>
+                  )}
+                </div>
               </div>
 
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="mb-1.5 block text-sm font-medium text-[var(--ink)]"
+                  className="mb-1.5 block text-sm font-semibold text-[var(--ink)]"
                 >
                   Topic{' '}
                   <span className="text-xs font-normal text-[var(--ink-muted)]">
@@ -231,7 +234,7 @@ export function ContactSection() {
                   aria-invalid={errors.subject ? 'true' : 'false'}
                   aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
                   {...register('subject')}
-                  className="min-h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-base text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+                  className="min-h-12 w-full rounded-md border-2 border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-base text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
                   placeholder="Internship opportunity / Full-stack project"
                 />
                 {errors.subject && (
@@ -248,7 +251,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="mb-1.5 block text-sm font-medium text-[var(--ink)]"
+                  className="mb-1.5 block text-sm font-semibold text-[var(--ink)]"
                 >
                   Message{' '}
                   <span aria-hidden="true" className="text-[var(--accent)]">
@@ -262,7 +265,7 @@ export function ContactSection() {
                   aria-invalid={errors.message ? 'true' : 'false'}
                   aria-describedby={errors.message ? 'contact-message-error' : undefined}
                   {...register('message')}
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-base text-[var(--ink)] placeholder:text-[var(--ink-muted)]"
+                  className="w-full rounded-md border-2 border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-base text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none"
                   placeholder="Tell me a little about what you're building or hiring for..."
                 />
                 {errors.message && (
@@ -279,7 +282,7 @@ export function ContactSection() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-70"
+                className="box-btn inline-flex min-h-12 w-full items-center justify-center gap-2 bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-ink)] disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {isSubmitting ? (
                   <>
@@ -298,10 +301,10 @@ export function ContactSection() {
                 <div
                   role={toast.type === 'error' ? 'alert' : 'status'}
                   aria-live={toast.type === 'error' ? 'assertive' : 'polite'}
-                  className={`flex items-start gap-2.5 rounded-2xl border p-3.5 text-sm font-medium ${
+                  className={`flex items-start gap-2.5 rounded-md border-2 p-3.5 text-sm font-medium ${
                     toast.type === 'success'
-                      ? 'border-emerald-600/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
-                      : 'border-red-600/30 bg-red-500/10 text-red-800 dark:text-red-300'
+                      ? 'border-emerald-600/50 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
+                      : 'border-red-600/50 bg-red-500/10 text-red-800 dark:text-red-300'
                   }`}
                 >
                   {toast.type === 'success' ? (
@@ -318,7 +321,7 @@ export function ContactSection() {
             </div>
           </form>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

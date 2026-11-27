@@ -22,23 +22,22 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="no-print border-t border-[var(--border)] bg-[var(--surface)]">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6">
+    <footer className="no-print border-t-2 border-[var(--section-divider)]">
+      <div className="site-container flex flex-col gap-6 py-10">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div>
             <Link
               href="/"
-              className="font-display inline-flex items-center gap-2 text-lg font-bold text-[var(--ink)]"
+              className="inline-flex items-center gap-2 text-base font-bold tracking-tight text-[var(--ink)] hover:text-[var(--accent)]"
             >
               <span
-                className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-md border-2 border-[var(--edge)] bg-[var(--surface)] font-mono text-[11px] font-bold text-[var(--accent)]"
                 aria-hidden="true"
-              />
+              >
+                HS
+              </span>
               <span>{siteConfig.brandName}</span>
             </Link>
-            <p className="mt-1.5 font-mono text-xs text-[var(--ink-muted)]">
-              {siteConfig.tagline}
-            </p>
           </div>
 
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -46,24 +45,25 @@ export function Footer() {
               <Link
                 key={item.sectionId}
                 href={`/${item.href}`}
-                className="text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)]"
+                className="font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)]"
               >
                 {item.label}
               </Link>
             ))}
-            <Link
-              href="/resume"
-              className="text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)]"
+            <a
+              href={siteConfig.resumePdfPath}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--accent)]"
             >
               Resume
-            </Link>
+            </a>
           </nav>
         </div>
 
         <div className="flex flex-col justify-between gap-4 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center">
           <p className="text-xs text-[var(--ink-muted)]">
-            &copy; {year} {siteConfig.name}. Built with Next.js, TypeScript &amp; Tailwind
-            CSS.
+            &copy; {year} {siteConfig.name}.
           </p>
 
           <div className="flex items-center gap-2">
@@ -72,7 +72,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile (opens in a new tab)"
-              className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              className="box-btn inline-flex min-h-9 min-w-9 items-center justify-center bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <GitHubIcon />
             </a>
@@ -81,7 +81,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile (opens in a new tab)"
-              className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              className="box-btn inline-flex min-h-9 min-w-9 items-center justify-center bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <LinkedInIcon />
             </a>
@@ -90,14 +90,14 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LeetCode profile (opens in a new tab)"
-              className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              className="box-btn inline-flex min-h-9 min-w-9 items-center justify-center bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <Code2 className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href={`mailto:${siteConfig.email}`}
               aria-label={`Email ${siteConfig.email}`}
-              className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              className="box-btn inline-flex min-h-9 min-w-9 items-center justify-center bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
             </a>

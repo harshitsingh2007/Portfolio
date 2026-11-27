@@ -1,24 +1,15 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { siteConfig } from '@/data/site';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { SmoothScrollProvider } from '@/components/SmoothScrollProvider';
 import { ScrollProgressBar } from '@/components/ScrollProgressBar';
 import { BootIntro } from '@/components/BootIntro';
-import { CustomCursor } from '@/components/CustomCursor';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { CommandPalette } from '@/components/CommandPalette';
-import { AskAiWidget } from '@/components/AskAiWidget';
 import './globals.css';
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-space-grotesk',
-  display: 'swap',
-});
 
 const inter = Inter({
   subsets: ['latin'],
@@ -35,15 +26,15 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f4f7fb' },
-    { media: '(prefers-color-scheme: dark)', color: '#05070d' },
+    { media: '(prefers-color-scheme: light)', color: '#f6f6f3' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0c0f' },
   ],
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.name} — Full-Stack Developer & AI Builder`,
+    default: `${siteConfig.name} — Full-Stack Developer`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.summary,
@@ -55,12 +46,12 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: '/',
     siteName: siteConfig.brandName,
-    title: `${siteConfig.name} — Full-Stack Developer & AI Builder`,
+    title: `${siteConfig.name} — Full-Stack Developer`,
     description: siteConfig.summary,
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteConfig.name} — Full-Stack Developer & AI Builder`,
+    title: `${siteConfig.name} — Full-Stack Developer`,
     description: siteConfig.summary,
   },
   robots: {
@@ -78,6 +69,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     email: `mailto:${siteConfig.email}`,
     jobTitle: 'Full Stack Developer',
     description: siteConfig.summary,
+    image: `${siteConfig.siteUrl}${siteConfig.avatar.src}`,
     alumniOf: {
       '@type': 'CollegeOrUniversity',
       name: 'Geeta University',
@@ -109,37 +101,25 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <meta name="color-scheme" content="dark light" />
       </head>
-      <body className="min-h-dvh bg-[var(--bg)] text-[var(--ink)] antialiased">
+      <body className="editorial-grid-bg min-h-dvh text-[var(--ink)] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
-
-        {/* Ambient cyber grid + subtle film grain */}
-        <div
-          aria-hidden="true"
-          className="no-print cyber-grid-bg pointer-events-none fixed inset-0 -z-20"
-        />
-        <div
-          aria-hidden="true"
-          className="no-print cyber-noise pointer-events-none fixed inset-0 -z-10"
         />
 
         <ThemeProvider>
           <SmoothScrollProvider>
             <ScrollProgressBar />
             <BootIntro />
-            <CustomCursor />
             <Navbar />
             {children}
             <Footer />
             <CommandPalette />
-            <AskAiWidget />
           </SmoothScrollProvider>
         </ThemeProvider>
       </body>

@@ -1,7 +1,5 @@
 import { ProjectCarousel } from './ProjectCarousel';
 import { InTheWorksStrip } from './InTheWorksStrip';
-import { Reveal } from './Reveal';
-import { ScrambleText } from './ScrambleText';
 
 export function WorkSection() {
   return (
@@ -9,29 +7,25 @@ export function WorkSection() {
       id="work"
       tabIndex={-1}
       aria-labelledby="work-heading"
-      className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20"
+      className="section-band py-14 sm:py-20"
     >
-      <Reveal>
-        <div className="mb-10">
-          <p className="font-mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
-            <ScrambleText text="// 01 — WORK" />
-          </p>
+      <div className="site-container space-y-10">
+        <header className="space-y-2">
           <h2
             id="work-heading"
-            className="font-display mt-2 text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl"
+            className="text-3xl font-extrabold tracking-[-0.025em] text-[var(--ink)] sm:text-4xl"
           >
-            Things I&apos;ve built and shipped
+            Work
           </h2>
-          <p className="mt-2 max-w-2xl text-base text-[var(--ink-muted)]">
-            Enterprise multi-tenant platforms, full-stack marketplaces, AI learning
-            systems, and public repositories—with interactive architecture diagrams and
-            case studies.
+          <p className="max-w-[60ch] text-base leading-relaxed text-[var(--ink-muted)]">
+            Things I&apos;ve built and shipped—live production platforms, full-stack
+            applications, and public repositories.
           </p>
-        </div>
+        </header>
 
         <ProjectCarousel />
         <InTheWorksStrip />
-      </Reveal>
+      </div>
     </section>
   );
 }

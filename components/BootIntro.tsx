@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { siteConfig } from '@/data/site';
 
-const SESSION_KEY = 'harshit_portfolio_boot_v2';
+const SESSION_KEY = 'harshit_singh_intro_v3';
 
 export function BootIntro() {
   const [show, setShow] = useState(false);
@@ -23,7 +23,7 @@ export function BootIntro() {
 
     const startFrame = requestAnimationFrame(() => setShow(true));
     const startTime = performance.now();
-    const duration = 950;
+    const duration = 520;
     let rafId = 0;
 
     const tick = (now: number) => {
@@ -40,7 +40,7 @@ export function BootIntro() {
             // ignore storage errors
           }
           setShow(false);
-        }, 200);
+        }, 140);
       }
     };
 
@@ -79,37 +79,45 @@ export function BootIntro() {
       {show && (
         <motion.div
           role="dialog"
-          aria-label="Portfolio initialization"
+          aria-modal="true"
+          aria-label="Portfolio loading screen"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.35 } }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#05070d]/95 px-6 backdrop-blur-md"
+          exit={{ opacity: 0, transition: { duration: 0.24 } }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b0c0f]/95 px-6"
         >
-          <div className="w-full max-w-md rounded-2xl border border-cyan-400/25 bg-[#0b1020] p-6 font-mono text-xs text-slate-200 shadow-[0_0_50px_-12px_rgba(34,211,238,0.4)]">
-            <div className="flex items-center justify-between text-cyan-400">
-              <span>SYS://HARSHIT.DEV</span>
-              <span>{progress}%</span>
+          <div className="w-full max-w-sm rounded-[4px] border border-[#262932] bg-[#111318] p-6 text-[#f3f4f6]">
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-[#262932] bg-[#181b22] font-mono text-xs font-semibold text-[#22d3ee]">
+                  HS
+                </span>
+                <div>
+                  <p className="text-sm font-semibold tracking-tight text-[#f3f4f6]">
+                    {siteConfig.brandName}
+                  </p>
+                  <p className="font-mono text-[11px] text-[#9ca3af]">
+                    Full-Stack Developer
+                  </p>
+                </div>
+              </div>
+              <span className="font-mono text-xs text-[#22d3ee]">{progress}%</span>
             </div>
 
-            <div className="mt-4 space-y-1.5 text-slate-400">
-              <p>&gt; Mounting App Router telemetry...</p>
-              <p>&gt; Loading AI Queue &amp; Case Study modules...</p>
-              <p className="text-cyan-300">&gt; Initializing portfolio… {progress}%</p>
-            </div>
-
-            <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-slate-800">
+            <div className="mt-5 h-[2px] w-full overflow-hidden bg-[#262932]">
               <div
-                className="h-full bg-gradient-to-r from-cyan-400 via-violet-500 to-fuchsia-300 transition-[width] duration-75"
+                className="h-full bg-[#22d3ee] transition-[width] duration-75"
                 style={{ width: `${progress}%` }}
               />
             </div>
 
-            <div className="mt-4 flex justify-end">
+            <div className="mt-4 flex items-center justify-between font-mono text-[11px] text-[#9ca3af]">
+              <span>Engineering Portfolio</span>
               <button
                 type="button"
                 onClick={dismiss}
-                className="rounded-full border border-slate-700 px-3 py-1 text-[11px] text-slate-300 hover:border-cyan-400 hover:text-cyan-300"
+                className="rounded-[2px] border border-[#262932] px-2.5 py-1 text-[11px] text-[#f3f4f6] transition-colors hover:border-[#22d3ee] hover:text-[#22d3ee]"
               >
-                Skip intro (Esc)
+                Skip (Esc)
               </button>
             </div>
           </div>
