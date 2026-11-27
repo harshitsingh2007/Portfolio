@@ -1,0 +1,48 @@
+---
+title: 'Cutting Next.js Page Load Time by 35% with SSR, SSG, and Split Bundles'
+date: '2026-07-29'
+category: 'Architecture'
+project: 'Internship Learnings'
+summary: 'Practical patterns from refactoring 20+ reusable components, moving data fetches to Server Components, and eliminating unnecessary client JS.'
+tags: ['Next.js', 'App Router', 'Performance', 'JWT']
+---
+
+During my internship at **Software Services and Solutions**, one of the highest-leverage improvements across our Next.js App Router projects was auditing why routes felt slow on cold loads—even when the backend REST APIs responded quickly.
+
+## Where the 35% Load Time Went
+
+1. **Client-side fetch waterfalls**: Pages marked `"use client"` at the top level waited for JavaScript hydration before even starting their `fetch()` calls.
+2. **Oversized shared bundles**: Interactive modals, charts, and editors were imported eagerly in shared layout components instead of being split behind dynamic boundaries.
+3. **Un-sized images**: Images without explicit dimensions or priority hints caused late layout shifts and delayed paint.
+
+## The Refactoring Checklist I Now Use on Every App
+
+- **Server Components by default**: Fetch public or SSR data on the server, passing serialized props down only to the leaf interactive controls.
+- **Intentional rendering strategy**: Use Static Site Generation (`SSG`) for stable marketing/documentation routes and dynamic `SSR` only where fresh per-request state is truly required.
+- **Component & route splitting**: Extract 20+ reusable UI primitives with zero heavy client-only dependencies, and lazy-load below-the-fold widgets.
+- **JWT auth boundaries**: Keep token verification clean and handle unauthorized states predictably without flashing protected shells.
+
+```tsx
+// Keep pages as Server Components and isolate interactivity to small leaf islands
+export default async function ProductPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const item = await fetchCatalogItem(id);
+
+  return (
+    <main>
+      <ItemSummary item={item} />
+      <InteractiveCartButton itemId={item.id} />
+    </main>
+  );
+}
+```
+
+## Why It Matters
+
+Performance isn't an extra sprint at the end—it starts with choosing where state and data fetching live in the component tree.
+
+> _TODO: Customize this post with a specific component refactor example you enjoyed most during your July 2026 internship._

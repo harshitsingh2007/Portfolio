@@ -1,0 +1,22 @@
+---
+problem: 'Online marketplace builders often separate storefront UX, inventory management, media optimization, and product discovery across clunky third-party tools. CODE-CRAFTS brings these into one cohesive MERN application supporting 50+ products.'
+solution: 'Built a React frontend paired with a Node.js/Express REST API (15+ endpoints) and MongoDB catalog. Added JWT authentication for customer carts and admin CRUD controls, Cloudinary image/video storage, and an AI-based product recommendation layer.'
+challenges:
+  - 'Keeping UI components consistent across 50+ product listings, cart states, and admin management forms—solved by designing 20+ reusable React components with 85% code coverage.'
+  - 'Securing admin catalog mutations separately from public shopping flows using JWT verification middleware.'
+  - 'Preventing unoptimized product media from slowing down grid browsing by integrating Cloudinary delivery pipelines.'
+learned:
+  - 'Designing reusable UI primitives upfront reduced new feature development time by ~15%.'
+  - 'Storing Cloudinary public IDs alongside URLs makes product deletion and updates clean with zero orphaned assets.'
+  - 'Clean separation between frontend state, Express controllers, and MongoDB schemas simplifies debugging and API testing in Postman.'
+---
+
+## System Walkthrough
+
+**CODE-CRAFTS** splits clearly across three layers:
+
+1. **Presentation Layer (React.js)**: Houses 20+ modular UI components covering product cards, category filters, shopping cart state, and the authenticated admin dashboard.
+2. **API & Auth Layer (Node.js + Express)**: Exposes 15+ RESTful endpoints with JWT verification for user sessions, role-checked admin CRUD operations, and cart persistence.
+3. **Data, Media & AI Layer**: MongoDB stores users, products, and orders; Cloudinary manages optimized product media; and the AI recommendation layer surfaces relevant items alongside standard queries.
+
+> **TODO**: Add screenshots of the Admin CRUD dashboard, Shopping Cart drawer, and AI Recommendations strip once captured.
