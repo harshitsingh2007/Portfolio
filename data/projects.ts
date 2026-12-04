@@ -148,8 +148,8 @@ export const inTheWorksProjects: InTheWorksItem[] = [
     title: 'Student Readiness Control Center',
     statusLabel: 'In progress · TypeScript',
     summary:
-      'TODO: Add 1–2 lines describing this TypeScript project or replace it with your next active build.',
+      'Multi-tenant Student Readiness Control Center with a PostgreSQL source of truth and MongoDB operational events.',
     repoUrl: 'https://github.com/harshitsingh2007/Student-Readiness-Control-Center',
-    stack: ['TypeScript', 'Next.js'],
+    stack: ['TypeScript', 'React', 'PostgreSQL', 'MongoDB'],
   },
 ];

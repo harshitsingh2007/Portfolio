@@ -237,15 +237,18 @@ export function CodingStatsSection({ leetCode, gitHub }: CodingStatsSectionProps
                 <div
                   role="img"
                   aria-label={`GitHub activity grid showing ${gitHub.totalContributions} recent contributions`}
-                  className="flex gap-1 overflow-x-auto pb-1"
+                  className="grid gap-[3px] overflow-x-auto pb-1"
+                  style={{
+                    gridTemplateColumns: `repeat(${weeks.length}, minmax(8px, 1fr))`,
+                  }}
                 >
                   {weeks.map((week, wIdx) => (
-                    <div key={wIdx} className="flex flex-col gap-1">
+                    <div key={wIdx} className="grid grid-rows-7 gap-[3px]">
                       {week.map((day) => (
                         <span
                           key={day.date}
                           title={`${day.date}: ${day.count} contributions`}
-                          className="h-2.5 w-2.5 rounded-[1px]"
+                          className="aspect-square w-full rounded-[1px]"
                           style={{ backgroundColor: getHeatColor(day.level) }}
                         />
                       ))}

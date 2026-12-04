@@ -48,9 +48,27 @@ export function ProjectCard({
   project: ProjectItem;
   layout?: 'flagship' | 'standard';
 }) {
+  const hostLabel = project.liveUrl
+    ? new URL(project.liveUrl).hostname.replace(/^www\./, '')
+    : null;
+  const isWideCapture = project.screenshot.width / project.screenshot.height > 1.85;
+
   const previewMedia = (
-    <div className="relative overflow-hidden rounded-md border-2 border-[var(--border)] bg-[var(--surface-muted)]">
-      <div className="relative aspect-[16/10] w-full">
+    <div className="overflow-hidden rounded-md border-2 border-[var(--border)] bg-[var(--surface-muted)]">
+      <div className="flex items-center justify-between gap-2 border-b-2 border-[var(--border)] bg-[var(--bg)] px-3 py-2">
+        <StatusBadge status={project.status} isFlagship={project.isFlagship} />
+        {hostLabel && (
+          <span className="truncate font-mono text-[11px] text-[var(--ink-muted)]">
+            {hostLabel}
+          </span>
+        )}
+      </div>
+
+      <div
+        className={`relative w-full ${
+          layout === 'flagship' ? 'aspect-[16/10]' : 'aspect-[16/9]'
+        } ${isWideCapture ? 'bg-white' : ''}`}
+      >
         <Image
           src={project.screenshot.src}
           alt={project.screenshot.alt}
@@ -64,11 +82,10 @@ export function ProjectCard({
               ? '(max-width: 1024px) 94vw, 720px'
               : '(max-width: 1024px) 94vw, 600px'
           }
-          className="h-full w-full object-cover object-top"
+          className={`h-full w-full ${
+            isWideCapture ? 'object-contain' : 'object-cover object-top'
+          }`}
         />
-        <div className="pointer-events-none absolute top-3 left-3 z-10">
-          <StatusBadge status={project.status} isFlagship={project.isFlagship} />
-        </div>
       </div>
     </div>
   );

@@ -165,7 +165,7 @@ function computeTopLanguages(repos: { language: string | null }[]): LanguageSlic
     }));
 }
 
-function buildRecentDayWindow(daysCount = 112): ContributionDay[] {
+function buildRecentDayWindow(daysCount = 364): ContributionDay[] {
   const today = new Date();
   const days: ContributionDay[] = [];
   for (let i = daysCount - 1; i >= 0; i -= 1) {
@@ -329,7 +329,7 @@ export async function getGitHubData(): Promise<GitHubProfileData> {
         const rawDays = (
           gqlUser.contributionsCollection?.contributionCalendar?.weeks ?? []
         ).flatMap((w) => w.contributionDays);
-        const recentDays = rawDays.slice(-140).map((d) => {
+        const recentDays = rawDays.slice(-364).map((d) => {
           const levelMap: Record<string, 0 | 1 | 2 | 3 | 4> = {
             NONE: 0,
             FIRST_QUARTILE: 1,
@@ -401,7 +401,7 @@ export async function getGitHubData(): Promise<GitHubProfileData> {
       if (contribRes.ok) {
         const contribJson = (await contribRes.json()) as JogruberContributionResponse;
         if (contribJson.contributions?.length) {
-          const slice = contribJson.contributions.slice(-140);
+          const slice = contribJson.contributions.slice(-364);
           contributions = slice.map((c) => ({
             date: c.date,
             count: c.count,
@@ -422,7 +422,7 @@ export async function getGitHubData(): Promise<GitHubProfileData> {
         `https://api.github.com/users/${username}/events/public?per_page=100`,
         { headers, next: { revalidate: 3600 } },
       );
-      const days = buildRecentDayWindow(112);
+      const days = buildRecentDayWindow(364);
       const dayMap = new Map<string, ContributionDay>(days.map((d) => [d.date, d]));
 
       if (eventsRes.ok) {
@@ -462,7 +462,7 @@ export async function getGitHubData(): Promise<GitHubProfileData> {
       followers: 3,
       repos: FALLBACK_REPOS,
       topLanguages: computeTopLanguages(FALLBACK_REPOS),
-      contributions: buildRecentDayWindow(112),
+      contributions: buildRecentDayWindow(364),
       totalContributions: 0,
       contributionMode: 'fallback',
       source: 'fallback',

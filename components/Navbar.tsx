@@ -160,7 +160,10 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
               className="box-btn hidden min-h-9 shrink-0 items-center gap-1.5 bg-[var(--surface)] px-2.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--accent)] hover:text-[var(--accent)] sm:inline-flex"
             >
               <Search className="h-3.5 w-3.5" aria-hidden="true" />
-              <kbd className="font-mono text-[11px]">⌘K</kbd>
+              <kbd className="inline-flex items-center gap-1 font-sans text-[11px] font-semibold">
+                <span>⌘</span>
+                <span>K</span>
+              </kbd>
             </button>
 
             <ThemeToggle />
