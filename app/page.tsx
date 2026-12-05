@@ -18,6 +18,9 @@ export const revalidate = 3600;
 export default async function HomePage() {
   const [leetCode, gitHub] = await Promise.all([getLeetCodeStats(), getGitHubData()]);
 
+
+  //hi i am here
+  const land=0;
   return (
     <main id="main-content">
       <Hero />
